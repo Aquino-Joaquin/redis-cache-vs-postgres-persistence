@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+
+# Generated data (regenerate with generate_data.py)
+data/
+results/confirmed_*.txt
+
+# Old outputs from the first run
+graficos/
+results/confirmados_*.txt
+
+# Presentation files (not part of the demo)
+presentation/
+presentation_images/
+
+# macOS
+.DS_Store

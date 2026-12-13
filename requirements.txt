@@ -1,0 +1,5 @@
+redis>=5.0,<7
+psycopg[binary]>=3.1
+Faker>=24
+numpy>=1.26
+matplotlib>=3.8

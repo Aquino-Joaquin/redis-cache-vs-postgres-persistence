@@ -1,0 +1,86 @@
+{
+  "redis_none": {
+    "label": "Redis\n(no persistence)",
+    "confirmed": 41278,
+    "recovered": 0,
+    "lost": 41278,
+    "lost_pct": 100.0,
+    "recovery_seconds": 0.003004583064466715,
+    "missing_query_rows": null,
+    "pg_log": null,
+    "writer_error": "ConnectionError"
+  },
+  "redis_rdb": {
+    "label": "Redis\nRDB (5 s)",
+    "confirmed": 41704,
+    "recovered": 29027,
+    "lost": 12677,
+    "lost_pct": 30.397563782850565,
+    "recovery_seconds": 0.024340875097550452,
+    "missing_query_rows": null,
+    "pg_log": null,
+    "writer_error": "ConnectionError"
+  },
+  "redis_aof_everysec": {
+    "label": "Redis\nAOF everysec",
+    "confirmed": 40558,
+    "recovered": 40558,
+    "lost": 0,
+    "lost_pct": 0.0,
+    "recovery_seconds": 0.11376208404544741,
+    "missing_query_rows": null,
+    "pg_log": null,
+    "writer_error": "ConnectionError"
+  },
+  "redis_aof_always": {
+    "label": "Redis\nAOF always",
+    "confirmed": 10061,
+    "recovered": 10061,
+    "lost": 0,
+    "lost_pct": 0.0,
+    "recovery_seconds": 0.1142809169832617,
+    "missing_query_rows": null,
+    "pg_log": null,
+    "writer_error": "ConnectionError"
+  },
+  "pg_async": {
+    "label": "PostgreSQL\nsync_commit=off",
+    "confirmed": 37674,
+    "recovered": 37672,
+    "lost": 2,
+    "lost_pct": 0.005308700960874874,
+    "recovery_seconds": 0.2317258749390021,
+    "missing_query_rows": 2,
+    "pg_log": [
+      "2026-12-12 10:49:44.618 UTC [28] LOG:  database system was not properly shut down; automatic recovery in progress",
+      "2026-12-12 10:49:44.619 UTC [28] LOG:  redo starts at 0/1982378",
+      "2026-12-12 10:49:44.660 UTC [28] LOG:  redo done at 0/29ABF30 system usage: CPU: user: 0.03 s, system: 0.00 s, elapsed: 0.04 s",
+      "2026-12-12 10:49:44.681 UTC [1] LOG:  database system is ready to accept connections",
+      "2026-12-12 11:02:44.295 UTC [29] LOG:  database system was not properly shut down; automatic recovery in progress",
+      "2026-12-12 11:02:44.298 UTC [29] LOG:  redo starts at 0/29CF6A8",
+      "2026-12-12 11:02:44.337 UTC [29] LOG:  redo done at 0/38D5EE0 system usage: CPU: user: 0.03 s, system: 0.00 s, elapsed: 0.03 s",
+      "2026-12-12 11:02:44.355 UTC [1] LOG:  database system is ready to accept connections"
+    ],
+    "writer_error": "AdminShutdown"
+  },
+  "pg": {
+    "label": "PostgreSQL\n(default)",
+    "confirmed": 22410,
+    "recovered": 22410,
+    "lost": 0,
+    "lost_pct": 0.0,
+    "recovery_seconds": 0.2323240420082584,
+    "missing_query_rows": 0,
+    "pg_log": [
+      "2026-12-12 10:49:53.203 UTC [29] LOG:  database system was not properly shut down; automatic recovery in progress",
+      "2026-12-12 10:49:53.205 UTC [29] LOG:  redo starts at 0/1982378",
+      "2026-12-12 10:49:53.288 UTC [29] LOG:  redo done at 0/3BA01D0 system usage: CPU: user: 0.06 s, system: 0.01 s, elapsed: 0.08 s",
+      "2026-12-12 10:49:53.336 UTC [1] LOG:  database system is ready to accept connections",
+      "2026-12-12 11:02:52.887 UTC [29] LOG:  database system was not properly shut down; automatic recovery in progress",
+      "2026-12-12 11:02:52.889 UTC [29] LOG:  redo starts at 0/3BC3420",
+      "2026-12-12 11:02:52.968 UTC [29] LOG:  redo done at 0/5A44AB0 system usage: CPU: user: 0.05 s, system: 0.02 s, elapsed: 0.07 s",
+      "2026-12-12 11:02:53.008 UTC [1] LOG:  database system is ready to accept connections"
+    ],
+    "writer_error": "OperationalError"
+  }
+}

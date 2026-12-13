@@ -1,0 +1,65 @@
+# Redis vs PostgreSQL — experiment environment
+# Each configuration is its own container, so the crash test can kill them all the same way.
+
+services:
+  # Redis used as a cache, persistence fully disabled
+  redis-none:
+    image: redis:7
+    container_name: redis-none
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports: ["6380:6379"]
+
+  # RDB: snapshot when there are at least 1000 changes within 5 seconds
+  redis-rdb:
+    image: redis:7
+    container_name: redis-rdb
+    command: ["redis-server", "--save", "5 1000", "--appendonly", "no"]
+    ports: ["6381:6379"]
+    volumes: ["redis-rdb-data:/data"]
+
+  # AOF: every write is logged, fsync once per second
+  redis-aof-everysec:
+    image: redis:7
+    container_name: redis-aof-everysec
+    command: ["redis-server", "--save", "", "--appendonly", "yes", "--appendfsync", "everysec"]
+    ports: ["6382:6379"]
+    volumes: ["redis-aof-everysec-data:/data"]
+
+  # AOF: fsync after every write
+  redis-aof-always:
+    image: redis:7
+    container_name: redis-aof-always
+    command: ["redis-server", "--save", "", "--appendonly", "yes", "--appendfsync", "always"]
+    ports: ["6383:6379"]
+    volumes: ["redis-aof-always-data:/data"]
+
+  # PostgreSQL with default settings (synchronous_commit = on)
+  # Host port 55432 to avoid clashing with a local PostgreSQL on 5432
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: demo
+    ports: ["55432:5432"]
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+
+  # PostgreSQL with synchronous_commit = off (OK is returned before the WAL reaches disk)
+  postgres-async:
+    image: postgres:16
+    container_name: postgres-async
+    command: ["postgres", "-c", "synchronous_commit=off"]
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: demo
+    ports: ["55433:5432"]
+    volumes: ["pg-async-data:/var/lib/postgresql/data"]
+
+volumes:
+  redis-rdb-data:
+  redis-aof-everysec-data:
+  redis-aof-always-data:
+  pg-data:
+  pg-async-data:

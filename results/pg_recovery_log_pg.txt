@@ -1,0 +1,8 @@
+2026-12-12 11:14:44.951 UTC [29] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-12 11:14:44.953 UTC [29] LOG:  redo starts at 0/5A67430
+2026-12-12 11:14:44.971 UTC [29] LOG:  redo done at 0/617C1F0 system usage: CPU: user: 0.01 s, system: 0.00 s, elapsed: 0.01 s
+2026-12-12 11:14:44.985 UTC [1] LOG:  database system is ready to accept connections
+2026-12-12 11:17:47.847 UTC [29] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-12 11:17:47.848 UTC [29] LOG:  redo starts at 0/617C290
+2026-12-12 11:17:47.874 UTC [29] LOG:  redo done at 0/6AE1E88 system usage: CPU: user: 0.02 s, system: 0.00 s, elapsed: 0.02 s
+2026-12-12 11:17:47.889 UTC [1] LOG:  database system is ready to accept connections
